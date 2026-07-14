@@ -1,0 +1,308 @@
+:root{
+  --ink-navy: #1B2430;
+  --ink-navy-deep: #141B24;
+  --paper: #F4EFE6;
+  --paper-line: #E3DAC9;
+  --ink-text: #2A2620;
+  --ink-text-soft: #6B6355;
+  --gold: #C9A85C;
+  --gold-soft: rgba(201,168,92,0.18);
+  --moss: #4F7A5C;
+  --moss-soft: rgba(79,122,92,0.14);
+  --rust: #A6503A;
+  --rust-soft: rgba(166,80,58,0.12);
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  background: var(--ink-navy);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(201,168,92,0.06), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(79,122,92,0.08), transparent 40%);
+  font-family: 'Inter', sans-serif;
+  color: var(--ink-text);
+  display:flex;
+  justify-content:center;
+  padding: 56px 20px;
+}
+
+.sheet{
+  width:100%;
+  max-width: 560px;
+}
+
+.letterhead{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom: 22px;
+  padding: 0 4px;
+}
+
+.letterhead .eyebrow{
+  font-family:'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244,239,230,0.45);
+}
+
+.letterhead h1{
+  font-family:'Fraunces', serif;
+  font-weight: 600;
+  font-size: 30px;
+  color: var(--paper);
+  margin: 4px 0 0;
+  letter-spacing: -0.01em;
+}
+
+.letterhead .date{
+  font-family:'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: rgba(244,239,230,0.4);
+  text-align:right;
+}
+
+.card{
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.04) inset;
+  overflow: hidden;
+}
+
+/* --- progress meter: segmented ledger ticks, one per task --- */
+.meter{
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.meter-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom: 12px;
+}
+
+.meter-label{
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-text-soft);
+}
+
+.meter-frac{
+  font-family:'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-frac span{
+  color: var(--moss);
+}
+
+.ticks{
+  display:flex;
+  gap: 3px;
+  height: 14px;
+}
+
+.tick{
+  flex: 1 1 0;
+  border-radius: 2px;
+  background: var(--paper-line);
+  transition: background 0.35s ease, transform 0.2s ease;
+}
+
+.tick.done{
+  background: var(--moss);
+}
+
+.meter-empty{
+  font-family:'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-text-soft);
+}
+
+/* --- add row --- */
+.add-row{
+  display:flex;
+  gap: 10px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.add-row input{
+  flex:1;
+  border: 1px solid var(--paper-line);
+  background: #fff;
+  border-radius: 4px;
+  padding: 11px 12px;
+  font-family:'Inter', sans-serif;
+  font-size: 14.5px;
+  color: var(--ink-text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.add-row input:focus{
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.add-row input::placeholder{ color: #A39E90; }
+
+.add-btn{
+  border: none;
+  background: var(--ink-navy);
+  color: var(--paper);
+  font-family:'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.add-btn:hover{ background: var(--ink-navy-deep); }
+.add-btn:active{ transform: scale(0.97); }
+
+/* --- task list --- */
+.list{
+  list-style: none;
+  margin:0;
+  padding: 6px 10px;
+  min-height: 60px;
+}
+
+.task{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  padding: 13px 12px;
+  border-radius: 5px;
+  transition: background 0.15s ease;
+}
+
+.task:hover{ background: rgba(0,0,0,0.03); }
+
+.task:hover .delete-btn,
+.task:hover .edit-btn{ opacity: 1; }
+
+.checkbox{
+  flex-shrink:0;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1.5px solid #B8AF9C;
+  background: #fff;
+  cursor: pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: all 0.15s ease;
+}
+
+.checkbox svg{
+  width: 12px; height: 12px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.15s ease;
+}
+
+.task.done .checkbox{
+  background: var(--moss);
+  border-color: var(--moss);
+}
+
+.task.done .checkbox svg{ opacity: 1; transform: scale(1); }
+
+.task-text{
+  flex:1;
+  font-size: 14.5px;
+  line-height: 1.4;
+  word-break: break-word;
+  color: var(--ink-text);
+  transition: color 0.15s ease;
+}
+
+.task.done .task-text{
+  color: var(--ink-text-soft);
+  text-decoration: line-through;
+  text-decoration-color: #B8AF9C;
+  text-decoration-thickness: 1.4px;
+}
+
+.delete-btn,
+.edit-btn{
+  flex-shrink:0;
+  width: 26px; height: 26px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.delete-btn{ color: var(--rust); }
+.delete-btn:hover{ background: var(--rust-soft); }
+
+.edit-btn{ color: var(--gold); }
+.edit-btn:hover{ background: var(--gold-soft); }
+
+.task.editing .edit-btn,
+.task.editing .delete-btn{ opacity: 0; pointer-events: none; }
+
+.edit-input{
+  flex:1;
+  border: 1px solid var(--gold);
+  background: #fff;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-family:'Inter', sans-serif;
+  font-size: 14.5px;
+  color: var(--ink-text);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.empty-state{
+  padding: 46px 20px;
+  text-align:center;
+}
+
+.empty-state .glyph{
+  font-family:'Fraunces', serif;
+  font-size: 28px;
+  color: #C9C2AF;
+  margin-bottom: 8px;
+}
+
+.empty-state p{
+  font-size: 13px;
+  color: var(--ink-text-soft);
+  margin:0;
+}
+
+.footer-note{
+  text-align:center;
+  margin-top: 18px;
+  font-family:'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(244,239,230,0.3);
+}
+
+@media (max-width: 420px){
+  .letterhead h1{ font-size: 24px; }
+  .add-row{ flex-direction: column; }
+  .add-btn{ padding: 11px 0; }
+}

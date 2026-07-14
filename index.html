@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Tarefas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sheet">
+  <div class="letterhead">
+    <div>
+      <div class="eyebrow">Registro pessoal</div>
+      <h1>Tarefas</h1>
+    </div>
+    <div class="date" id="today"></div>
+  </div>
+
+  <div class="card">
+    <div class="meter" id="meter">
+      <div class="meter-top">
+        <span class="meter-label">Progresso</span>
+        <span class="meter-frac" id="meterFrac">0 <span>/</span> 0</span>
+      </div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+
+    <div class="add-row">
+      <input type="text" id="taskInput" placeholder="Adicionar uma tarefa e apertar Enter..." maxlength="140" autofocus>
+      <button class="add-btn" id="addBtn">Adicionar</button>
+    </div>
+
+    <ul class="list" id="list"></ul>
+  </div>
+
+  <div class="footer-note">salvo automaticamente neste navegador</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
