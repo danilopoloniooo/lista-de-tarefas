@@ -1,5 +1,10 @@
 # To-Do List
 
+
+## 📷 Preview
+
+![Preview](preview.png)
+
 Aplicação de lista de tarefas feita com HTML, CSS e JavaScript puro (Vanilla JS).
 
 ## O que faz
